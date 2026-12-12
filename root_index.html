@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Journée d'éveil islamique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-900: #082e23;
+      --green-700: #0e5a40;
+      --green-500: #4e9b73;
+      --green-100: #eef7f0;
+      --gold: #f0b940;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--green-100);
+      color: var(--green-900);
+      font: 400 1rem/1.5 Poppins, sans-serif;
+    }
+    .w { max-width: 34rem; margin: auto; padding: 2rem 1.25rem; }
+    .hero {
+      text-align: center;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.75) 0 2px, transparent 3px),
+        linear-gradient(150deg, #f7fbf8 0%, #dcefe2 48%, #b1d4bd 100%);
+      overflow: hidden;
+    }
+    .hero-art {
+      position: relative;
+      min-height: 12rem;
+      margin: 1.5rem 0 0.8rem;
+      border-radius: 1.25rem;
+      background:
+        linear-gradient(rgba(8,46,35,.18), rgba(8,46,35,.18)),
+        radial-gradient(circle at 50% 100%, #f2dda0 0 10%, #c2a866 11% 11.5%, transparent 12%),
+        linear-gradient(155deg, #cbe3d1 0 60%, #89b696 60%);
+      overflow: hidden;
+    }
+    .hero-art::before,
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      bottom: -2rem;
+      width: 11rem;
+      height: 10rem;
+      border: 1.1rem solid rgba(8,46,35,.78);
+      border-radius: 50%;
+      transform: rotate(45deg);
+    }
+    .hero-art::before { left: -5.5rem; }
+    .hero-art::after { right: -5.5rem; transform: rotate(-45deg); }
+    .moon {
+      position: absolute;
+      top: 2.2rem;
+      left: 50%;
+      width: 3.8rem;
+      height: 3.8rem;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      box-shadow: -10px 8px 0 0 #f0b940;
+    }
+    .logo {
+      display: block;
+      width: 6rem;
+      height: 6rem;
+      margin: 0 auto 1rem;
+      border-radius: 1.25rem;
+      background: var(--green-900);
+      border: 3px solid rgba(255,255,255,.9);
+      box-shadow: 0 8px 24px rgba(8,46,35,.15);
+      color: var(--white);
+      font: 800 1.1rem/1.15 Poppins, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: .5rem;
+    }
+    .organization { font-weight: 600; }
+    .script { font: 2rem "Great Vibes", cursive; margin: .4rem 0; }
+    h1 {
+      margin: .25rem 0 1.5rem;
+      font-size: clamp(3rem, 16vw, 4.8rem);
+      line-height: .95;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+    h1 span {
+      display: block;
+      color: #8a6207;
+      font: 400 .72em "Great Vibes", cursive;
+      letter-spacing: 0;
+    }
+    h2 { margin: 0 0 1rem; font-size: 1.7rem; line-height: 1.2; }
+    .infos {
+      background: var(--green-900);
+      color: var(--white);
+      border-radius: 1.25rem;
+      padding: .5rem 1.25rem;
+      font-weight: 600;
+      text-align: left;
+    }
+    .infos p { margin: 0; padding: .8rem 0; }
+    .infos p + p { border-top: 1px solid rgba(255,255,255,.18); }
+    .btn {
+      display: block;
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border-radius: 3rem;
+      background: var(--gold);
+      color: #1c2a12;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(122,86,8,.12);
+    }
+    .intro { padding-top: 2.5rem; padding-bottom: 1.5rem; }
+    .lead { font-size: 1.08rem; }
+    .carte {
+      background: var(--white);
+      border-radius: 1.25rem;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 30px rgba(8,46,35,.06);
+    }
+    dl { display: grid; grid-template-columns: 5.5rem 1fr; margin: 0; }
+    dt, dd { margin: 0; padding: .8rem 0; border-bottom: 1px solid rgba(11,59,44,.1); }
+    dt { font-weight: 600; }
+    dd { text-align: right; }
+    dt:last-of-type, dd:last-of-type { border-bottom: 0; }
+    .fin {
+      background: linear-gradient(145deg, #0e5a40, #062319);
+      color: var(--white);
+      text-align: center;
+    }
+    form { display: grid; gap: .75rem; text-align: left; }
+    label { font-weight: 600; font-size: .9rem; }
+    input, select {
+      width: 100%;
+      margin-top: .25rem;
+      border: 0;
+      border-radius: .75rem;
+      padding: .85rem 1rem;
+      font: inherit;
+      background: #f4f8f5;
+      color: var(--green-900);
+    }
+    button {
+      border: 0;
+      border-radius: 3rem;
+      padding: 1rem;
+      background: var(--gold);
+      color: #1c2a12;
+      font: 800 1rem Poppins, sans-serif;
+      cursor: pointer;
+    }
+    footer { padding: 1.5rem 0 0; font-size: .85rem; opacity: .85; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="w">
+      <div class="logo" aria-label="AJMCI">AJMCI<br>Plateau</div>
+      <p><strong>AJMCI, Bureau Exécutif Communal du Plateau</strong></p>
+      <p class="script">vous invite à la</p>
+      <h1>Journée d’éveil <span>islamique</span></h1>
+      <div class="hero-art" role="img" aria-label="Illustration islamique verte et dorée">
+        <span class="moon"></span>
+      </div>
+      <div class="infos">
+        <p>📅 &nbsp; Dimanche 20 décembre 2026</p>
+        <p>🕘 &nbsp; À partir de 9h</p>
+        <p>📍 &nbsp; Mosquée Salam du Plateau</p>
+        <p>✅ &nbsp; Participation gratuite</p>
+      </div>
+      <a class="btn" href="#inscription">Je m’inscris</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="w intro">
+      <h2>Une journée pour apprendre, échanger et grandir</h2>
+      <p class="lead">Rejoignez-nous pour des moments de partage autour de la foi, de la famille et des valeurs islamiques.</p>
+    </section>
+
+    <section class="w">
+      <div class="carte">
+        <h2>Au programme</h2>
+        <dl>
+          <dt>09h00</dt><dd>Accueil et récitation</dd>
+          <dt>10h00</dt><dd>Conférence principale</dd>
+          <dt>12h30</dt><dd>Pause et partage</dd>
+          <dt>14h00</dt><dd>Table ronde</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="fin" id="inscription">
+      <div class="w">
+        <h2>Inscription</h2>
+        <div class="carte">
+          <form onsubmit="event.preventEvent(); alert('Merci pour votre inscription !');">
+            <label>Nom complet
+              <input type="text" name="name" required>
+            </label>
+            <label>Téléphone
+              <input type="tel" name="phone" required>
+            </label>
+            <label>Nombre de participants
+              <select name="participants">
+                <option>1 personne</option>
+                <option>2 personnes</option>
+                <option>3 personnes</option>
+                <option>4 personnes ou plus</option>
+              </select>
+            </label>
+            <button type="submit">Valider mon inscription</button>
+          </form>
+        </div>
+        <footer>AJMCI - Bureau Exécutif Communal du Plateau</footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
